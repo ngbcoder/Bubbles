@@ -33,10 +33,10 @@
 - [x] Write unit tests for vertical gravity, right-aligned column shift, and game-over detection
 
 ### 1.6 GameController (StateNotifier) & Single-Step Undo
-- [ ] Implement `GameController` extending `StateNotifier<GameState>` with `newGame`, `setDifficulty`, `tapCell`, `undo`
-- [ ] Implement two-tap interaction flow (unselected cluster -> highlight & preview; selected cluster -> snapshot, pop, gravity, score, game-over check; empty/singleton -> clear selection)
-- [ ] Implement single-step undo buffer (restores previous grid & score, then invalidates undo)
-- [ ] Write unit tests for two-tap flow, single-step undo, difficulty switching, and game-over transitions
+- [x] Implement `GameController` extending `StateNotifier<GameState>` with `newGame`, `setDifficulty`, `tapCell`, `undo`
+- [x] Implement two-tap interaction flow (unselected cluster -> highlight & preview; selected cluster -> snapshot, pop, gravity, score, game-over check; empty/singleton -> clear selection)
+- [x] Implement single-step undo buffer (restores previous grid & score, then invalidates undo)
+- [x] Write unit tests for two-tap flow, single-step undo, difficulty switching, and game-over transitions
 
 ---
 
