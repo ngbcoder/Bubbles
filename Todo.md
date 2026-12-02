@@ -7,30 +7,30 @@
 ## Milestone 1: Project Setup & Core Game Engine
 
 ### 1.1 Dependencies & Project Structure
-- [ ] Add `flutter_riverpod`, `shared_preferences`, and `audioplayers` to `pubspec.yaml` and run `flutter pub get`
-- [ ] Set up folder structure (`lib/models/`, `lib/engine/`, `lib/state/`, `lib/services/`, `lib/ui/`)
-- [ ] Configure Material 3 dark theme (`#0F172A` Slate 900 background, `#1E293B` Slate 800 surfaces) in `lib/main.dart`
+- [x] Add `flutter_riverpod`, `shared_preferences`, and `audioplayers` to `pubspec.yaml` and run `flutter pub get`
+- [x] Set up folder structure (`lib/models/`, `lib/engine/`, `lib/state/`, `lib/services/`, `lib/ui/`)
+- [x] Configure Material 3 dark theme (`#0F172A` Slate 900 background, `#1E293B` Slate 800 surfaces) in `lib/main.dart`
 
 ### 1.2 Data Models & Difficulty Configuration
-- [ ] Define `Difficulty` enum (`easy`: 4 colors, `medium`: 5 colors, `hard`: 6 colors) with display names and `shared_preferences` keys
-- [ ] Define `CellCoord` value type and bubble color palette constants (Red `#EF4444`/`#FCA5A5`, Blue `#3B82F6`/`#93C5FD`, Green `#22C55E`/`#86EFAC`, Amber `#F59E0B`/`#FDE68A`, Purple `#A855F7`/`#E9D5FF`, Cyan `#06B6D4`/`#A5F3FC`)
-- [ ] Define immutable `GameState` model (12×10 grid, `score`, `selectedCluster`, `previewPoints`, `difficulty`, `undoSnapshot`, `isGameOver`, `endBonus`, `highScores`, `audioEnabled`, `hapticsEnabled`)
+- [x] Define `Difficulty` enum (`easy`: 4 colors, `medium`: 5 colors, `hard`: 6 colors) with display names and `shared_preferences` keys
+- [x] Define `CellCoord` value type and bubble color palette constants (Red `#EF4444`/`#FCA5A5`, Blue `#3B82F6`/`#93C5FD`, Green `#22C55E`/`#86EFAC`, Amber `#F59E0B`/`#FDE68A`, Purple `#A855F7`/`#E9D5FF`, Cyan `#06B6D4`/`#A5F3FC`)
+- [x] Define immutable `GameState` model (12×10 grid, `score`, `selectedCluster`, `previewPoints`, `difficulty`, `undoSnapshot`, `isGameOver`, `endBonus`, `highScores`, `audioEnabled`, `hapticsEnabled`)
 
 ### 1.3 Grid & BFS Cluster Detection Engine
-- [ ] Implement 12×10 grid generator with random color assignment `0..N-1` (`-1` for empty)
-- [ ] Implement orthogonal BFS `findCluster(grid, row, col)` returning matching cluster only when `length >= 2`
-- [ ] Write unit tests for grid generation and BFS cluster detection (corners, edges, singletons, empty cells, multi-cell clusters)
+- [x] Implement 12×10 grid generator with random color assignment `0..N-1` (`-1` for empty)
+- [x] Implement orthogonal BFS `findCluster(grid, row, col)` returning matching cluster only when `length >= 2`
+- [x] Write unit tests for grid generation and BFS cluster detection (corners, edges, singletons, empty cells, multi-cell clusters)
 
 ### 1.4 Quadratic Scoring & End-of-Board Bonus
-- [ ] Implement `calculateClusterScore(int n) => n * (n - 1)`
-- [ ] Implement end-of-board clearance bonus (`+500` for 0 remaining bubbles, `+250` for 1–4 remaining bubbles, `0` otherwise)
-- [ ] Write unit tests for quadratic scoring and clearance bonus edge cases
+- [x] Implement `calculateClusterScore(int n) => n * (n - 1)`
+- [x] Implement end-of-board clearance bonus (`+500` for 0 remaining bubbles, `+250` for 1–4 remaining bubbles, `0` otherwise)
+- [x] Write unit tests for quadratic scoring and clearance bonus edge cases
 
 ### 1.5 Gravity & Right-Aligned Column Shift Engine
-- [ ] Implement Phase 1 vertical drop (bubbles fall downward within each column to fill `-1` cells)
-- [ ] Implement Phase 2 horizontal column shift (empty columns cause all non-empty columns to their left to shift rightward)
-- [ ] Implement full-grid scan `hasValidMoves(grid)` checking for any adjacent orthogonal matching pairs
-- [ ] Write unit tests for vertical gravity, right-aligned column shift, and game-over detection
+- [x] Implement Phase 1 vertical drop (bubbles fall downward within each column to fill `-1` cells)
+- [x] Implement Phase 2 horizontal column shift (empty columns cause all non-empty columns to their left to shift rightward)
+- [x] Implement full-grid scan `hasValidMoves(grid)` checking for any adjacent orthogonal matching pairs
+- [x] Write unit tests for vertical gravity, right-aligned column shift, and game-over detection
 
 ### 1.6 GameController (StateNotifier) & Single-Step Undo
 - [ ] Implement `GameController` extending `StateNotifier<GameState>` with `newGame`, `setDifficulty`, `tapCell`, `undo`
