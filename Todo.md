@@ -82,5 +82,6 @@
 
 ### 3.3 Android Privacy & Release Verification
 - [ ] Audit `android/app/src/main/AndroidManifest.xml` to ensure zero network/`INTERNET` or tracking permissions are requested in release builds
+- [x] Add Obtainium-compatible GitHub Actions release workflow (`.github/workflows/release.yml`)
 - [ ] Verify `flutter analyze` and `flutter test` pass with zero warnings or failures
 - [ ] Build and verify release APK / AAB (`flutter build apk --release` and `flutter build appbundle --release`)
