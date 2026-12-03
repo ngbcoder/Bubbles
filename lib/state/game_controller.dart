@@ -6,10 +6,11 @@ import '../engine/grid_engine.dart';
 import '../models/cell_coord.dart';
 import '../models/difficulty.dart';
 import '../models/game_state.dart';
+import '../services/persistence_service.dart';
 
 final gameControllerProvider =
     StateNotifierProvider<GameController, GameState>((ref) {
-  return GameController();
+  return GameController(persistence: ref.read(persistenceServiceProvider));
 });
 
 /// Manages Bubble Breaker gameplay state, two-tap selection/popping, and undo.
@@ -18,7 +19,9 @@ class GameController extends StateNotifier<GameState> {
     Difficulty initialDifficulty = Difficulty.medium,
     List<List<int>>? initialGrid,
     Random? random,
+    PersistenceService? persistence,
   })  : _random = random ?? Random(),
+        _persistence = persistence,
         super(
           GameState(
             grid: initialGrid != null
@@ -29,10 +32,19 @@ class GameController extends StateNotifier<GameState> {
                   ),
             score: 0,
             difficulty: initialDifficulty,
+            highScores:
+                persistence?.highScores ?? const {
+              Difficulty.easy: 0,
+              Difficulty.medium: 0,
+              Difficulty.hard: 0,
+            },
+            audioEnabled: persistence?.audioEnabled ?? true,
+            hapticsEnabled: persistence?.hapticsEnabled ?? true,
           ),
         );
 
   final Random _random;
+  final PersistenceService? _persistence;
 
   /// Starts a fresh game, optionally switching [difficulty].
   void newGame([Difficulty? difficulty]) {
@@ -104,10 +116,12 @@ class GameController extends StateNotifier<GameState> {
 
   void toggleAudio() {
     state = state.copyWith(audioEnabled: !state.audioEnabled);
+    _persistence?.saveAudioEnabled(state.audioEnabled);
   }
 
   void toggleHaptics() {
     state = state.copyWith(hapticsEnabled: !state.hapticsEnabled);
+    _persistence?.saveHapticsEnabled(state.hapticsEnabled);
   }
 
   void _clearSelection() {
@@ -138,6 +152,7 @@ class GameController extends StateNotifier<GameState> {
       final updatedHighScores = Map<Difficulty, int>.from(state.highScores);
       if (finalScore > (updatedHighScores[state.difficulty] ?? 0)) {
         updatedHighScores[state.difficulty] = finalScore;
+        _persistence?.saveHighScore(state.difficulty, finalScore);
       }
 
       state = state.copyWith(

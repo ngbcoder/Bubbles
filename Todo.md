@@ -43,10 +43,10 @@
 ## Milestone 2: Persistence, Playfield UI & Animations
 
 ### 2.1 Local Persistence Manager
-- [ ] Implement `PersistenceService` using `shared_preferences` for `high_score_easy`, `high_score_medium`, `high_score_hard`
-- [ ] Persist `audioEnabled` and `hapticsEnabled` toggles locally
-- [ ] Wire `PersistenceService` into `GameController` initialization and game-over high score updates
-- [ ] Write unit tests for `PersistenceService` with mock `SharedPreferences`
+- [x] Implement `PersistenceService` using `shared_preferences` for `high_score_easy`, `high_score_medium`, `high_score_hard`
+- [x] Persist `audioEnabled` and `hapticsEnabled` toggles locally
+- [x] Wire `PersistenceService` into `GameController` initialization and game-over high score updates
+- [x] Write unit tests for `PersistenceService` with mock `SharedPreferences`
 
 ### 2.2 Single-Screen Portrait Layout & HUD
 - [ ] Build `AppBar` with title, `Undo` button (disabled when no snapshot), `Difficulty` selector, and `Reset` button

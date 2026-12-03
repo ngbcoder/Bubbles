@@ -1,8 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const ProviderScope(child: BubbleBreakerApp()));
+import 'services/persistence_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        persistenceServiceProvider.overrideWithValue(PersistenceService(prefs)),
+      ],
+      child: const BubbleBreakerApp(),
+    ),
+  );
 }
 
 class BubbleBreakerApp extends StatelessWidget {
