@@ -49,22 +49,22 @@
 - [x] Write unit tests for `PersistenceService` with mock `SharedPreferences`
 
 ### 2.2 Single-Screen Portrait Layout & HUD
-- [ ] Build `AppBar` with title, `Undo` button (disabled when no snapshot), `Difficulty` selector, and `Reset` button
-- [ ] Build `HUD` bar displaying `SCORE`, live `(+pts)` cluster preview, and `BEST` score for current difficulty
-- [ ] Build `BottomBar` with `Audio: ON/OFF` and `Haptics: ON/OFF` toggles
-- [ ] Build `GameOverModal` showing Final Score, clearance bonus breakdown, Personal Best, and `Play Again` primary CTA
+- [x] Build `AppBar` with title, `Undo` button (disabled when no snapshot), `Difficulty` selector, and `Reset` button
+- [x] Build `HUD` bar displaying `SCORE`, live `(+pts)` cluster preview, and `BEST` score for current difficulty
+- [x] Build `BottomBar` with `Audio: ON/OFF` and `Haptics: ON/OFF` toggles
+- [x] Build `GameOverModal` showing Final Score, clearance bonus breakdown, Personal Best, and `Play Again` primary CTA
 
 ### 2.3 Playfield CustomPainter & Touch Hit-Testing
-- [ ] Build `GameBoardWidget` inside a `10:12` aspect ratio container (`#1E293B` Slate 800, `16dp` corners, `1dp` `#334155` stroke)
-- [ ] Render bubbles with radial gradients and top-left specular highlights
-- [ ] Render selected cluster with `1.05x` pulse scale and `2dp` `#FFFFFF` border
-- [ ] Map tap coordinates accurately to `(row, col)` grid cells
+- [x] Build `GameBoardWidget` inside a `10:12` aspect ratio container (`#1E293B` Slate 800, `16dp` corners, `1dp` `#334155` stroke)
+- [x] Render bubbles with radial gradients and top-left specular highlights
+- [x] Render selected cluster with `1.05x` pulse scale and `2dp` `#FFFFFF` border
+- [x] Map tap coordinates accurately to `(row, col)` grid cells
 
 ### 2.4 Physics-Based Drop, Shift & Pop Animations
-- [ ] Track bubble movement and pop transitions between pre-pop and post-gravity grid states
-- [ ] Implement pop contraction animation for destroyed cluster bubbles
-- [ ] Implement smooth `Tween` vertical drop and horizontal right-shift animations in `CustomPainter`
-- [ ] Write widget tests for board rendering, two-tap selection/popping, HUD updates, and game-over modal
+- [x] Track bubble movement and pop transitions between pre-pop and post-gravity grid states
+- [x] Implement pop contraction animation for destroyed cluster bubbles
+- [x] Implement smooth `Tween` vertical drop and horizontal right-shift animations in `CustomPainter`
+- [x] Write widget tests for board rendering, two-tap selection/popping, HUD updates, and game-over modal
 
 ---
 
